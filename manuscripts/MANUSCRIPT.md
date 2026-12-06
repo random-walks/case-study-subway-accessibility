@@ -10,21 +10,23 @@
 
 ## Abstract
 
-Only 157 of New York City's 493 subway stations (31.8%) were ADA-accessible at the April 2026 MTA data pull. The analysis summarized here, which lives in the [`subway-access`](https://github.com/random-walks/subway-access) v0.5.1 library (`examples/accessibility-change-over-time/CASESTUDY.md`), draws an 800 m straight-line radius around each accessible station and overlays 2019-2023 ACS tract data. On that definition, 4,717,140 New Yorkers (55.4%) live in tracts with no accessible station within 800 m. Queens has the largest uncovered population and Staten Island the lowest coverage. Forty-nine accessible stations had elevator uptime below 95% over May 2025 to April 2026, and weighting coverage by uptime lowers Manhattan's tract coverage from 77% to 71%. This page reproduces the upstream figures with captions, lists the headline numbers as JSON, and maps each upstream section to the `factor-factory` engine that could implement it, marking which of those engines the upstream study actually ran. Several upstream results need caution, and §4 sets them out.
+Only 157 of New York City's 493 subway stations (31.8%) were ADA-accessible at the April 2026 MTA data pull. The analysis summarized here, which lives in the [`subway-access`](https://github.com/random-walks/subway-access) v0.6.0 library (`examples/accessibility-change-over-time/CASESTUDY.md`), draws an 800 m straight-line radius around each accessible station and overlays 2019-2023 ACS tract data. On that definition, 4,717,140 New Yorkers (55.4%) live in tracts with no accessible station within 800 m. Queens has the largest uncovered population and Staten Island the lowest coverage. Seven accessible stations averaged below 95% elevator uptime over the ten months observed (May 2025 to February 2026), and weighting coverage by uptime moves Manhattan's tract coverage only from 77% to 76%. Tract demographics explain little of who lacks access (*R*² of .026 and .043), and higher-poverty tracts are, if anything, closer to an accessible station. This page reproduces the upstream figures with captions, lists the headline numbers as JSON, and maps each upstream section to the `factor-factory` engine that could implement it, marking which of those engines the upstream study actually ran. Several upstream results need caution, and §4 sets them out.
 
 *Keywords:* ADA accessibility, NYC subway, spatial equity, elevator reliability, subway-access, factor-factory, engine cross-walk
 
 ## 1. About this page
 
-The analysis behind this page is published in the upstream `subway-access` library (Albis-Burdige, 2026), which has its own case study, reports and engine-audit appendix (Appendix D). Rather than duplicate it, this repository mirrors its 15 figures, records its headline numbers in `artifacts/headline_numbers.json`, and adds a cross-walk from its sections to `factor-factory` engine families. When the upstream package publishes a new data vintage or revised methods, this repository is updated by bumping the pin and replacing the figures and numbers.
+The analysis behind this page is published in the upstream `subway-access` library (Albis-Burdige, 2026), which has its own case study, reports and engine-audit appendix (Appendix D). Rather than duplicate it, this repository mirrors its 15 figures, records its headline numbers in `artifacts/headline_numbers.json`, and adds a cross-walk from its sections to `factor-factory` engine families. When the upstream package publishes a new data vintage or revised methods, this repository is updated by bumping the pin and replacing the figures and numbers. This revision follows subway-access 0.6.0, which fixed the station uptime calculation and replaced the upstream equity regression (both described below).
 
 ## 2. What the upstream analysis found
 
 At the April 2026 data pull, 157 of 493 active NYC subway stations (31.8%) were ADA-accessible (MTA, 2026). Using an 800 m straight-line (Euclidean) catchment around each accessible station and the 2019-2023 five-year ACS (U.S. Census Bureau, 2024), 1,416 of 2,317 census tracts (61.1%) fall outside every catchment. Those tracts hold 4,717,140 residents, 55.4% of the city's 8,507,596. Queens has the largest uncovered population (1,752,073 residents, 22% tract coverage), Staten Island the lowest coverage rate (9%), and Manhattan the highest (77%). A straight-line radius overstates what a person can actually reach on foot, so these coverage figures are upper bounds on walking access.
 
-Of the 157 accessible stations, 49 had elevator uptime below 95% over the May 2025 to April 2026 window. Weighting coverage by uptime lowers Manhattan's tract coverage from 77% to 71%. The upstream data also report 0.0% uptime for the whole year at 59 St-Columbus Circle; a full year at zero for a multi-elevator station is more likely a data or join problem than a real outage, and it is being checked upstream. Until it is, treat the station-level uptime figures, and the 71% that depends on them, as provisional. The upstream study suggests that new accessible stations without matching elevator maintenance give less access than their count implies; that is a reasonable reading of these numbers, though the analysis does not estimate the effect of maintenance funding.
+Uptime is averaged per elevator over the months actually present in the MTA feed, May 2025 to February 2026 (ten months). On that basis 7 of the 157 accessible stations were below 95%, led by 42 St-Port Authority Bus Terminal at 74.9%. Weighting coverage by uptime moves Manhattan's tract coverage from 77.0% to 76.1% and citywide coverage from 38.9% to 38.3%. Elevator downtime matters at a handful of stations; it is a small part of the coverage gap. Averaging across a station's elevators can also hide the case where the one elevator a rider needs is out.
 
-The upstream equity regression (gap score on disability, senior and poverty rates, OLS with HC1 standard errors) reports senior rate as the strongest predictor ($b = 0.263$, $t(2313) = 15.93$, $p < .001$), followed by poverty ($b = 0.164$, $t = 4.99$, $p < .001$), with disability not significant ($t = 0.21$, $p = .84$; disability and poverty correlate at $r = .70$). Model $R^2 = .202$. Two caveats limit what this shows. The gap score is defined as the equal-weight mean of those same three rates for uncovered tracts and zero for covered ones, so the regression partly recovers its own definition; it is not evidence about who lacks access. And the HC1 standard errors ignore the strong spatial autocorrelation reported below, so they are too small. A regression of coverage (or distance to the nearest accessible station) on demographics with spatially robust errors would answer the equity question directly; that change belongs upstream.
+An earlier version of this page, following subway-access 0.5.1, reported 49 stations below 95% and Manhattan falling to 71%, with 59 St-Columbus Circle at 0.0% for the year. Those figures came from a library bug: outage minutes were summed across every elevator and escalator at a station and divided by a single window, and missing months counted as uptime. Columbus Circle's elevators averaged about 97%. The 0.6.0 release fixed the calculation and restricted it to elevators.
+
+The upstream equity analysis now regresses access on tract disability, senior and poverty rates, with standard errors clustered by neighborhood tabulation area (259 clusters). In a linear probability model for having no accessible station within 800 m, $R^2 = .026$; disability is negatively associated with being uncovered ($b = -1.41$, $p = .008$) and senior rate positively ($b = 0.41$, $p = .040$). In a model for log straight-line distance to the nearest accessible station, $R^2 = .043$; poverty is negatively associated with distance ($b = -2.21$, $p < .001$) and senior rate positively ($b = 0.88$, $p = .027$). Demographics explain little of the variation in access, and higher-poverty tracts are, if anything, closer to an accessible station. Clustering by neighborhood still ignores correlation across neighborhood borders, so these standard errors may be too small. The earlier regression, of the gap score on the same three rates ($R^2 = .202$, senior rate the strongest predictor), was withdrawn upstream because the gap score is built from those rates.
 
 Global Moran's $I$ is positive for the gap score ($I = .23$, $z = 40.87$), the need score ($I = .20$) and the disability rate ($I = .28$), all $p < .001$. For the gap score this is largely by construction: coverage comes from catchment discs, so neighbouring tracts share coverage status. The maps (Figures 4 and 5) are the more useful evidence of where uncovered tracts are: southeastern Queens, central Brooklyn and the northern Bronx.
 
@@ -38,7 +40,7 @@ The 15 figures in `artifacts/figures/` come from the upstream run and are inline
 
 ![Figure 2 — Resident population inside vs. outside the 800 m catchment, by borough. 4.72 M New Yorkers (55.4%) live in uncovered tracts; Queens has the largest uncovered population (1.75 M).](../artifacts/figures/figure-2-gap-population.png)
 
-![Figure 3 — Nominal ADA coverage vs. uptime-weighted coverage, by borough. Uptime weighting lowers Manhattan from 77% to 71%. Station uptime data are provisional (§2).](../artifacts/figures/figure-3-reliability-nominal-vs-effective.png)
+![Figure 3 — Nominal ADA coverage vs. uptime-weighted coverage, by borough. Uptime weighting moves Manhattan from 77.0% to 76.1% (elevators only, ten observed months).](../artifacts/figures/figure-3-reliability-nominal-vs-effective.png)
 
 ![Figure 4 — Tract-level gap score: the equal-weight mean of disability, senior and poverty rates for uncovered tracts, zero for covered tracts. High values concentrate in southeastern Queens, central Brooklyn and the northern Bronx.](../artifacts/figures/figure-4-choropleth-gap-score.png)
 
@@ -56,7 +58,7 @@ The 15 figures in `artifacts/figures/` come from the upstream run and are inline
 
 ![Figure 11 — Correlations among disability, senior and poverty rates, the need and gap scores, and distance to the nearest accessible station. Disability and poverty correlate at *r* = .70.](../artifacts/figures/figure-11-correlation-heatmap.png)
 
-![Figure 12 — Gap score vs. poverty rate by tract, with OLS fit. The gap score contains the poverty rate by definition (§2).](../artifacts/figures/figure-12-gap-vs-poverty-scatter.png)
+![Figure 12 — Gap score vs. poverty rate by tract, The gap score contains the poverty rate by definition, so the association is partly built in (§2).](../artifacts/figures/figure-12-gap-vs-poverty-scatter.png)
 
 ![Figure 13 — Gap score vs. disability rate by tract. The gap score contains the disability rate by definition (§2).](../artifacts/figures/figure-13-gap-vs-disability-scatter.png)
 
@@ -86,7 +88,7 @@ Notebook 03 maps each upstream section to a `factor-factory` engine family (Rand
 | §4.4 Temporal progression | `factor_factory.engines.stl.sktime_stl` | proposed | Rollout curves and pre-trend inspection |
 | §4.5 Treatment-control balance | `factor_factory.engines.did._base` (balance diagnostics) | proposed | Identifying assumptions |
 | §4.6 Model diagnostics | — | — | Diagnostics |
-| §4.7 OLS equity regression | `factor_factory.engines.panel_reg.pyfixest_adapter` | proposed | Vertical equity |
+| §4.7 Correlation and equity regression | `factor_factory.engines.panel_reg.pyfixest_adapter` | proposed | Vertical equity |
 | §4.8 Moran's I | `factor_factory.engines.spatial.morans_i` | used upstream (Appendix D, $k$-NN $k = 5$) | Spatial autocorrelation |
 | §5 Discussion | — | — | Limitations |
 | Appendix D — engine audit | `factor_factory.engines.{did,scm,rdd,spatial}` | used upstream | Engine audit as an appendix |
@@ -102,10 +104,8 @@ Everything here inherits the upstream study's limitations, which its §5.3 docum
 - Upgrade years are sourced for 101 of 157 accessible stations; the other 56 use a deterministic hash-based fallback pending a records request to the MTA Key Station Program.
 - The need score weights its three components equally, which is arbitrary.
 - The upstream difference-in-differences panel has no outcome that can respond to treatment: the gap score drops to zero by definition once a tract is covered, and the Appendix D engine audit returns ATT ≈ 0 for TWFE, Sun-Abraham and synthetic control for that reason. Figures 6 and 7 describe the rollout; they do not estimate an effect.
-- The equity regression is partly circular and its standard errors ignore spatial autocorrelation (§2).
-- The station-level uptime data include at least one implausible value (§2).
-
-Methodology changes for the last three items (a non-circular equity outcome with spatial standard errors, and a check of the uptime join) belong upstream in `subway-access`. When a revised release is published, this page will be updated from it.
+- The equity regressions cluster standard errors by neighborhood, which does not fully account for the spatial autocorrelation reported above (§2).
+- Station uptime is averaged across a station's elevators and covers ten months of data (§2).
 
 The cross-walk adds a limitation of its own: it is a curation, not an audit. Re-estimating each primary result with the named engine and reporting the differences is future work, and it belongs in the upstream engine-audit appendix.
 
@@ -116,7 +116,7 @@ The cross-walk adds a limitation of its own: it is a curation, not an audit. Re-
 ## References
 
 Albis-Burdige, B. (2026). *subway-access: A Python toolkit for
-reproducible NYC subway accessibility analysis* (Version 0.5.1)
+reproducible NYC subway accessibility analysis* (Version 0.6.0)
 [Computer software]. Random Walks. https://github.com/random-walks/subway-access
 
 Metropolitan Transportation Authority [MTA]. (2026). *MTA subway

@@ -31,9 +31,9 @@ Image("artifacts/figures/figure-2-gap-population.png")
 # %% tags=["jc.figure", "name=fig3_reliability_nominal_vs_effective", "tearsheet"]
 from IPython.display import Image
 Image("artifacts/figures/figure-3-reliability-nominal-vs-effective.png")
-# Figure 3: Nominal vs. elevator-uptime-weighted coverage. Manhattan
-# drops 77% -> 71% when the 12-month May 2025-April 2026 uptime
-# window is applied. See §4.3.
+# Figure 3: Nominal vs. elevator-uptime-weighted coverage. Uptime is
+# averaged per elevator over the 10 observed months (May 2025-February
+# 2026). Manhattan moves from 77.0% to 76.1%. See §4.3.
 
 # %% tags=["jc.figure", "name=fig4_choropleth_gap_score", "tearsheet"]
 from IPython.display import Image
@@ -91,40 +91,38 @@ from IPython.display import Image
 Image("artifacts/figures/figure-11-correlation-heatmap.png")
 # Figure 11: Pearson/Spearman correlation matrix across demographic
 # and accessibility variables. Disability and poverty rates correlate
-# strongly (r = .70), driving the VIF pattern in the equity
-# regression. See §4.7.
+# strongly (r = .70). See §4.7.
 
 # %% tags=["jc.figure", "name=fig12_gap_vs_poverty_scatter", "tearsheet"]
 from IPython.display import Image
 Image("artifacts/figures/figure-12-gap-vs-poverty-scatter.png")
-# Figure 12: Gap score vs. poverty rate scatter. Poverty is a
-# significant OLS predictor (b = .164, t = 4.99, p < .001). See §4.7.
+# Figure 12: Gap score vs. poverty rate scatter. The gap score contains
+# the poverty rate by definition, so this shows the construction more
+# than an equity pattern. See §4.7.
 
 # %% tags=["jc.figure", "name=fig13_gap_vs_disability_scatter", "tearsheet"]
 from IPython.display import Image
 Image("artifacts/figures/figure-13-gap-vs-disability-scatter.png")
-# Figure 13: Gap score vs. disability rate scatter. Disability is not
-# significant in the multivariate OLS (t = 0.21) due to collinearity
-# with poverty — the shared variance is absorbed. See §4.7.
+# Figure 13: Gap score vs. disability rate scatter. The gap score
+# contains the disability rate by definition. See §4.7.
 
 # %% tags=["jc.figure", "name=fig14_gap_vs_poverty_map", "tearsheet"]
 from IPython.display import Image
 Image("artifacts/figures/figure-14-gap-vs-poverty-map.png")
 # Figure 14: Side-by-side choropleth of gap score and poverty rate.
-# Visual confirmation that high-poverty tracts overlap spatially with
-# high-gap-score tracts. See §4.8.
+# The gap score contains the poverty rate, so some overlap is built in.
+# See §4.8.
 
 # %% tags=["jc.figure", "name=fig15_gap_vs_disability_map", "tearsheet"]
 from IPython.display import Image
 Image("artifacts/figures/figure-15-gap-vs-disability-map.png")
 # Figure 15: Side-by-side choropleth of gap score and disability
-# rate. High-disability tracts overlap with high-gap-score tracts;
-# Moran's I = .28 for disability confirms clustering. See §4.8.
+# rate. Moran's I = .28 for disability. See §4.8.
 
 # %% [markdown]
 # ## Figure inventory summary
 #
-# All 15 figures from the April 2026 upstream vintage are inlined in
+# All 15 figures from the subway-access v0.6.0 example run (April 2026 MTA data) are inlined in
 # this notebook (rendered in the HTML report), committed as regular git
 # binaries so a checkout renders the gallery with no extra tooling. See
 # notebook 03 for the cross-walk from upstream sections to

@@ -1,7 +1,7 @@
 # case-study-subway-accessibility
 
-Thin companion to the
-[`subway-access` v0.5.1](https://github.com/random-walks/subway-access)
+Companion to the
+[`subway-access` v0.6.0](https://github.com/random-walks/subway-access)
 CASESTUDY. The analysis lives upstream; this repo adds a browsable
 gallery of the 15 committed figures, the headline numbers as JSON, a
 cross-walk mapping the upstream sections to `factor-factory` engine
@@ -24,21 +24,21 @@ short write-up of what the numbers do and do not show.
   which overstates walking access); Queens
   (1.75M gap population) and Staten Island (9% coverage) are the
   most underserved.
-- **Methods mirrored from upstream**: OLS equity regression
-  (*R*² = .202, *F*(3, 2313) = 108.83, *p* < .001), Moran's *I* for
-  spatial clustering (*I* = .23 for gap score, *z* = 40.87), 7-period
+- **Methods mirrored from upstream**: regressions of coverage status
+  and log straight-line distance on disability, senior and poverty
+  rates with NTA-clustered SEs (*R*² = .026 and .043; poverty is
+  negatively associated with distance), Moran's *I* for spatial
+  clustering (*I* = .23 for gap score, *z* = 40.87), 7-period
   tract × year panel with sourced ADA upgrade dates for 101 / 157
   stations.
-- **Reliability twist**: 49 of 157 ADA stations operated below 95%
-  elevator uptime over the 12-month observation window; Manhattan's
-  coverage drops from 77% nominal to 71% effective when uptime-weighted.
-  The station uptime data include an implausible full year at 0% for
-  59 St-Columbus Circle, under review upstream, so treat this as
-  provisional.
-- **Caveats**: the upstream equity regression partly regresses the gap
-  score on its own components, with SEs that ignore spatial
-  autocorrelation, and its DiD panel cannot identify an effect (ATT ≈ 0
-  by construction). See the manuscript §4.
+- **Reliability**: 7 of 157 ADA stations averaged below 95% elevator
+  uptime over the 10 observed months (May 2025 to February 2026);
+  uptime weighting moves Manhattan's coverage from 77% to 76%. The
+  earlier 49-station and 71% figures came from a subway-access 0.5.1
+  bug, fixed in 0.6.0.
+- **Caveats**: neighborhood-clustered SEs do not fully handle the
+  spatial autocorrelation, and the upstream DiD panel cannot identify
+  an effect (ATT ≈ 0 by construction). See the manuscript §4.
 - **Status**: not recomputed here. Figures + upstream reference are
   the artifacts. Regeneration requires cloning the upstream repo —
   see `manuscripts/UPSTREAM_REFERENCE.md`.

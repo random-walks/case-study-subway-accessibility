@@ -2,7 +2,7 @@
 
 This repo mirrors the April 2026 vintage of the NYC subway
 accessibility analysis published as the canonical CASESTUDY of the
-[`subway-access`](https://github.com/random-walks/subway-access) v0.5.1
+[`subway-access`](https://github.com/random-walks/subway-access) v0.6.0
 library. The 15 figures and the headline numbers inlined in this
 package are pre-rendered snapshots — they are not recomputed by the
 notebooks here.
@@ -11,7 +11,7 @@ The runnable pipeline that produces them lives upstream:
 
 - **Library**: [`random-walks/subway-access`](https://github.com/random-walks/subway-access)
   — typed Python toolkit for reproducible NYC subway accessibility
-  analysis. Version 0.5.1 (the pinned release) ships the factor-factory
+  analysis. Version 0.6.0 (the pinned release) ships the factor-factory
   engine-audit Appendix D and the jellycell reporting bridge.
 - **Example pipeline**: [`examples/accessibility-change-over-time/`](https://github.com/random-walks/subway-access/tree/main/examples/accessibility-change-over-time)
   — `main.py` is the entry point that fetches the MTA + ACS data,
@@ -106,8 +106,8 @@ Sincerely,
 
 ## Version pinning
 
-This wrapper depends on `subway-access >= 0.5, < 0.6` via this
-repository's `pyproject.toml`. The pin intentionally excludes 0.6
-because the CASESTUDY
-numbers and figure set are expected to refresh at that minor version.
-When 0.6 ships, bump the pin and re-run the regeneration recipe above.
+This repository depends on `subway-access >= 0.6, < 0.7` via its
+`pyproject.toml`. The figures and numbers here are copied from the
+example outputs committed at the upstream `v0.6.0` tag. When a later
+minor release refreshes the case study, bump the pin and repeat the
+steps above.

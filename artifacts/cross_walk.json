@@ -100,8 +100,8 @@
       "status": "-"
     },
     {
-      "upstream_section": "\u00a74.7 OLS equity regression",
-      "topic": "Gap score ~ disability + senior + poverty (HC1 SE, VIF)",
+      "upstream_section": "\u00a74.7 Correlation and equity regression",
+      "topic": "Coverage status and log distance ~ disability + senior + poverty (NTA-clustered SE)",
       "ff_engine": "factor_factory.engines.panel_reg.pyfixest_adapter",
       "portfolio_topic": "Vertical equity quantified",
       "status": "proposed (not run upstream)"

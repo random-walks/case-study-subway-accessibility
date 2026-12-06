@@ -1,9 +1,9 @@
 # 03 — Cross-walk: upstream sections <-> factor-factory engines <-> methods topics
 
-> **Tearsheet** for [`notebooks/03_cross_walk.py`](../../notebooks/03_cross_walk.py) · [HTML report](../../site/03_cross_walk.html) · last run `2026-12-06T05:16:03+00:00`
+> **Tearsheet** for [`notebooks/03_cross_walk.py`](../../notebooks/03_cross_walk.py) · [HTML report](../../site/03_cross_walk.html) · last run `2026-12-06T05:30:46+00:00`
 
 For each numbered
-section of the upstream `subway-access` v0.5.1 CASESTUDY, we record:
+section of the upstream `subway-access` v0.6.0 CASESTUDY, we record:
 
 1. Which `factor-factory` engine family could implement the same
    computation, and whether the upstream study actually ran it. Most

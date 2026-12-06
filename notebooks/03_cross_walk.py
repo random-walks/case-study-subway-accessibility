@@ -7,7 +7,7 @@
 # # 03 — Cross-walk: upstream sections <-> factor-factory engines <-> methods topics
 #
 # For each numbered
-# section of the upstream `subway-access` v0.5.1 CASESTUDY, we record:
+# section of the upstream `subway-access` v0.6.0 CASESTUDY, we record:
 #
 # 1. Which `factor-factory` engine family could implement the same
 #    computation, and whether the upstream study actually ran it. Most
@@ -121,8 +121,8 @@ ROWS = [
         "portfolio_topic": "Aggressive diagnostics",
     },
     {
-        "upstream_section": "§4.7 OLS equity regression",
-        "topic": "Gap score ~ disability + senior + poverty (HC1 SE, VIF)",
+        "upstream_section": "§4.7 Correlation and equity regression",
+        "topic": "Coverage status and log distance ~ disability + senior + poverty (NTA-clustered SE)",
         "ff_engine": "factor_factory.engines.panel_reg.pyfixest_adapter",
         "portfolio_topic": "Vertical equity quantified",
     },
@@ -182,7 +182,7 @@ jc.table(
     df,
     name="cross_walk_table",
     caption=(
-        "Cross-walk from subway-access v0.5.1 CASESTUDY sections to "
+        "Cross-walk from subway-access v0.6.0 CASESTUDY sections to "
         "factor-factory engine families and methods topics."
     ),
     notes=(

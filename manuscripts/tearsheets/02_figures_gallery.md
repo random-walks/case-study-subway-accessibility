@@ -1,6 +1,6 @@
 # 02 — Figures gallery
 
-> **Tearsheet** for [`notebooks/02_figures_gallery.py`](../../notebooks/02_figures_gallery.py) · [HTML report](../../site/02_figures_gallery.html) · last run `2026-12-06T05:16:01+00:00`
+> **Tearsheet** for [`notebooks/02_figures_gallery.py`](../../notebooks/02_figures_gallery.py) · [HTML report](../../site/02_figures_gallery.html) · last run `2026-12-06T05:30:45+00:00`
 
 The 15 figures from the upstream CASESTUDY, inlined via
 `IPython.display.Image` as static images so the gallery renders
@@ -13,7 +13,7 @@ context lives in §2–§4 of the upstream CASESTUDY.
 
 ## Figure inventory summary
 
-All 15 figures from the April 2026 upstream vintage are inlined in
+All 15 figures from the subway-access v0.6.0 example run (April 2026 MTA data) are inlined in
 this notebook (rendered in the HTML report), committed as regular git
 binaries so a checkout renders the gallery with no extra tooling. See
 notebook 03 for the cross-walk from upstream sections to

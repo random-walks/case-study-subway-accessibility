@@ -1,15 +1,15 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version < '3.13' and sys_platform == 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-    "python_full_version < '3.13' and sys_platform == 'emscripten'",
     "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version < '3.13' and sys_platform == 'win32'",
+    "python_full_version < '3.13' and sys_platform == 'emscripten'",
     "python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
@@ -117,7 +117,7 @@ requires-dist = [
     { name = "jellycell", extras = ["server"], specifier = ">=1.4.0,<2" },
     { name = "pandas", specifier = ">=2.2" },
     { name = "pyarrow", specifier = ">=18" },
-    { name = "subway-access", extras = ["factor-factory", "tearsheets"], specifier = ">=0.5,<0.6" },
+    { name = "subway-access", extras = ["factor-factory", "tearsheets"], specifier = ">=0.6,<0.7" },
 ]
 
 [[package]]
@@ -134,7 +134,7 @@ name = "cffi"
 version = "2.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pycparser", marker = "implementation_name != 'PyPy'" },
+    { name = "pycparser" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/57/5f/ff100cae70ebe9d8df1c01a00e510e45d9adb5c1fdda84791b199141de97/cffi-2.1.0.tar.gz", hash = "sha256:efc1cdd798b1aaf39b4610bba7aad28c9bea9b910f25c784ccf9ec1fa719d1f9", size = 531036, upload-time = "2026-07-06T21:34:30.382Z" }
 wheels = [
@@ -1421,7 +1421,7 @@ name = "pexpect"
 version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ptyprocess", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "ptyprocess" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz", hash = "sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f", size = 166450, upload-time = "2023-11-25T09:07:26.339Z" }
 wheels = [
@@ -1518,12 +1518,12 @@ resolution-markers = [
     "python_full_version < '3.13' and sys_platform == 'emscripten'",
 ]
 dependencies = [
-    { name = "matplotlib", marker = "sys_platform == 'emscripten'" },
-    { name = "mizani", marker = "sys_platform == 'emscripten'" },
-    { name = "numpy", marker = "sys_platform == 'emscripten'" },
-    { name = "pandas", marker = "sys_platform == 'emscripten'" },
-    { name = "scipy", marker = "sys_platform == 'emscripten'" },
-    { name = "statsmodels", marker = "sys_platform == 'emscripten'" },
+    { name = "matplotlib" },
+    { name = "mizani" },
+    { name = "numpy" },
+    { name = "pandas" },
+    { name = "scipy" },
+    { name = "statsmodels" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/63/d5/4eeed62b101aa879b87e9bbc9d0650700b5ebd1ffa743902286b039135a2/plotnine-0.15.3.tar.gz", hash = "sha256:2e8130db4673e0daccb1fd1dfc9f2a6cd2e7843b14f861f4ab861dde1639045f", size = 6788365, upload-time = "2026-01-28T16:35:34.708Z" }
 wheels = [
@@ -1538,17 +1538,17 @@ resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version < '3.13' and sys_platform == 'win32'",
     "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version < '3.13' and sys_platform == 'win32'",
     "python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "matplotlib", marker = "sys_platform != 'emscripten'" },
-    { name = "mizani", marker = "sys_platform != 'emscripten'" },
-    { name = "numpy", marker = "sys_platform != 'emscripten'" },
-    { name = "pandas", marker = "sys_platform != 'emscripten'" },
-    { name = "scipy", marker = "sys_platform != 'emscripten'" },
-    { name = "statsmodels", marker = "sys_platform != 'emscripten'" },
+    { name = "matplotlib" },
+    { name = "mizani" },
+    { name = "numpy" },
+    { name = "pandas" },
+    { name = "scipy" },
+    { name = "statsmodels" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/70/f4/c06a16b4ec540ff6af22e32144704f7e86dee18cd56eef14d66f9615cbf2/plotnine-0.15.7.tar.gz", hash = "sha256:6e578bdd93c7ba12ce495dcdeaf8651f8e4ccdceb0c85b94c8195566d709c2a0", size = 6855478, upload-time = "2026-06-13T10:47:14.277Z" }
 wheels = [
@@ -2432,15 +2432,15 @@ wheels = [
 
 [[package]]
 name = "subway-access"
-version = "0.5.1"
+version = "0.6.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "nyc-geo-toolkit" },
     { name = "shapely" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a5/c0/a0255078d6b126f1565f51eae215d72045b387d86312551857f66a5e264c/subway_access-0.5.1.tar.gz", hash = "sha256:9660ea221689e280c14d12984f4b7edb66e50ed7677982ce27dd924f437368d4", size = 3244250, upload-time = "2026-04-21T16:22:54.252Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e0/7d/7109211ab1689b0128dd406edd57cffe584c66826c9796b66e781d86d8e6/subway_access-0.6.0.tar.gz", hash = "sha256:add0d48ccff52f79afd5bde51c9e2b678917165330ccee6a74be9dbed520b497", size = 3245877, upload-time = "2026-12-06T05:25:58.694Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/18/36/8c2ae12b29a538c3c18208f67f600b95ca8711764d18fdd90ef364486756/subway_access-0.5.1-py3-none-any.whl", hash = "sha256:445421c43ed8438d7e9551375936a0385b3b2b0f20dde82d7f6f7ae4a94016a6", size = 78302, upload-time = "2026-04-21T16:22:52.587Z" },
+    { url = "https://files.pythonhosted.org/packages/fd/ac/b20848d9ed6a980f277ae46b28533a14a13e5cefebf1a5285fd257ee905d/subway_access-0.6.0-py3-none-any.whl", hash = "sha256:bc1bc5b3a0feb2d6c98a98580f930d5c201321769413fc5c9c37228435f5f620", size = 79378, upload-time = "2026-12-06T05:25:57.201Z" },
 ]
 
 [package.optional-dependencies]

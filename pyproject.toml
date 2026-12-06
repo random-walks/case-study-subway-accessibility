@@ -1,13 +1,13 @@
 [project]
 name = "case-study-subway-accessibility"
 version = "1.0.0"
-description = "Thin portfolio wrapper over the subway-access NYC ADA-accessibility analysis (figures gallery + cross-walk + headline numbers)"
+description = "Figures, cross-walk and headline numbers from the subway-access NYC ADA-accessibility analysis (figures gallery + cross-walk + headline numbers)"
 requires-python = ">=3.12"
 dependencies = [
   "pandas>=2.2",
   "pyarrow>=18",
   "jellycell[server]>=1.4.0,<2",
-  "subway-access[factor-factory,tearsheets]>=0.5,<0.6",
+  "subway-access[factor-factory,tearsheets]>=0.6,<0.7",
 ]
 
 [tool.uv]
