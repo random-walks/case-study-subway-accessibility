@@ -6,20 +6,21 @@
 # %% [markdown]
 # # 01 — Context and pointer
 #
-# This case study is a **thin portfolio wrapper** around the canonical
-# [`subway-access` v0.5.1 CASESTUDY](https://github.com/random-walks/subway-access/blob/main/examples/accessibility-change-over-time/CASESTUDY.md).
+# This case study is a thin companion to the canonical
+# [`subway-access` v0.6.0 CASESTUDY](https://github.com/random-walks/subway-access/blob/main/examples/accessibility-change-over-time/CASESTUDY.md).
 # The upstream library owns the live pipeline — fetching MTA Socrata
-# endpoints, joining ACS 5-year estimates, computing 800 m catchments,
-# fitting the OLS and Moran's *I* models, and emitting the 15 figures
+# endpoints, joining ACS 5-year estimates, computing 800 m straight-line
+# catchments,
+# fitting the equity regressions and Moran's *I*, and emitting the 15 figures
 # and the engine-audit appendix.
 #
-# What this repo adds is a **portfolio-specific lens**:
+# What this repo adds:
 #
 # 1. A browsable gallery of the 15 committed figures (notebook 02).
 # 2. A cross-walk table mapping each CASESTUDY section to a
-#    `factor-factory` engine family and the broader portfolio topic it
-#    illustrates (notebook 03).
-# 3. A short 1,000-word framing manuscript pointing at the upstream
+#    `factor-factory` engine family (marking which were actually run
+#    upstream) and the methods topic it illustrates (notebook 03).
+# 3. A short manuscript pointing at the upstream
 #    source of truth (`manuscripts/MANUSCRIPT.md`).
 #
 # **We do not re-run the upstream pipeline here.** The 15 figures are
@@ -37,8 +38,9 @@ import jellycell.api as jc
 import subway_access
 
 # The upstream package ships with the CASESTUDY and engine-audit
-# appendix. We pin to >=0.5,<0.6 in pyproject.toml so these numbers
-# stay locked to the upstream April 2026 vintage.
+# appendix. We pin to >=0.6,<0.7 in pyproject.toml. The numbers below
+# are copied from the v0.6.0 example outputs (reports/ and CASESTUDY.md
+# at the v0.6.0 tag; April 2026 MTA fetch).
 headline = {
     "upstream_package": "subway-access",
     "upstream_version": subway_access.__version__,
@@ -51,15 +53,24 @@ headline = {
     "gap_population": 4_717_140,
     "gap_population_pct": 55.4,
     "n_figures_mirrored": 15,
-    "ols_r_squared": 0.202,
-    "ols_f_stat": 108.83,
-    "ols_df_model": 3,
-    "ols_df_resid": 2_313,
+    "equity_lpm_uncovered_r_squared": 0.026,
+    "equity_log_distance_r_squared": 0.043,
+    "equity_log_distance_b_poverty": -2.207,
+    "equity_log_distance_p_poverty": "<0.001",
+    "equity_log_distance_b_senior": 0.881,
+    "equity_log_distance_p_senior": 0.027,
+    "equity_se": "clustered by NTA (259 clusters)",
     "morans_i_gap": 0.2271,
     "morans_i_gap_z": 40.87,
-    "n_stations_below_95pct_uptime": 49,
-    "manhattan_coverage_nominal": 0.77,
-    "manhattan_coverage_effective": 0.71,
+    "uptime_window": "May 2025 - February 2026 (10 months)",
+    "uptime_basis": "elevators only, averaged per unit over observed months",
+    "n_stations_below_95pct_uptime": 7,
+    "lowest_uptime_station": "42 St-Port Authority Bus Terminal",
+    "lowest_uptime_pct": 74.9,
+    "manhattan_coverage_nominal": 0.770,
+    "manhattan_coverage_effective": 0.761,
+    "citywide_coverage_nominal": 0.389,
+    "citywide_coverage_effective": 0.383,
 }
 jc.save(
     headline,
@@ -70,7 +81,7 @@ jc.save(
     ),
     notes=(
         "Numbers are not recomputed here; they index the upstream "
-        "analysis for portfolio browsing. See manuscripts/UPSTREAM_REFERENCE.md "
+        "analysis for browsing. See manuscripts/UPSTREAM_REFERENCE.md "
         "to regenerate against a later MTA/ACS vintage."
     ),
     tags=["tearsheet"],
@@ -91,4 +102,4 @@ jc.save(
 #   MTA Key Station Program — see §3.5 of the upstream CASESTUDY.
 #
 # The cross-walk (notebook 03) gives the structured map from upstream
-# sections to portfolio-relevant engine families.
+# sections to factor-factory engine families.

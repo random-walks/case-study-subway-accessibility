@@ -4,15 +4,18 @@
 # ///
 
 # %% [markdown]
-# # 03 — Cross-walk: upstream sections <-> factor-factory engines <-> portfolio topics
+# # 03 — Cross-walk: upstream sections <-> factor-factory engines <-> methods topics
 #
-# The distinctive contribution of this case study. For each numbered
-# section of the upstream `subway-access` v0.5.1 CASESTUDY, we record:
+# For each numbered
+# section of the upstream `subway-access` v0.6.0 CASESTUDY, we record:
 #
-# 1. Which `factor-factory` engine family implements (or could
-#    implement) the same computation in the canonical framework.
-# 2. Which portfolio topic the section illustrates — the lens
-#    through which other case studies reference this one.
+# 1. Which `factor-factory` engine family could implement the same
+#    computation, and whether the upstream study actually ran it. Most
+#    rows are a proposed mapping: the upstream analysis is hand-rolled,
+#    and only its Appendix D engine audit calls factor-factory (TWFE and
+#    Sun-Abraham DiD, augmented SCM, RDD, Moran's I).
+# 2. Which methods topic the section illustrates, so readers of the
+#    other case studies can find related material.
 #
 # The table lives in `artifacts/cross_walk.json` as structured data
 # and is re-emitted as a Markdown table via `jc.table` so it renders
@@ -27,7 +30,11 @@ import jellycell.api as jc
 #   ff_engine          — factor_factory.engines.<family>.<method>
 #                        ("-" when the section is descriptive rather
 #                        than estimator-backed)
-#   portfolio_topic    — portfolio lens
+#   portfolio_topic    — methods topic
+#   status             — "used upstream" (run in the upstream Appendix D
+#                        engine audit), "proposed" (a mapping this repo
+#                        suggests; never run upstream), or "-" for
+#                        descriptive rows
 ROWS = [
     {
         "upstream_section": "§3.1 Data sources",
@@ -37,9 +44,9 @@ ROWS = [
     },
     {
         "upstream_section": "§3.2 Accessibility model",
-        "topic": "800 m Euclidean catchment on tract centroids",
+        "topic": "800 m straight-line (Euclidean) catchment on tract centroids",
         "ff_engine": "nyc_geo_toolkit.catchment (spatial extra)",
-        "portfolio_topic": "Walking-distance proxies and the network-distance upgrade path",
+        "portfolio_topic": "Straight-line distance proxies and the network-distance upgrade path",
     },
     {
         "upstream_section": "§3.3 Need and gap scores",
@@ -114,8 +121,8 @@ ROWS = [
         "portfolio_topic": "Aggressive diagnostics",
     },
     {
-        "upstream_section": "§4.7 OLS equity regression",
-        "topic": "Gap score ~ disability + senior + poverty (HC1 SE, VIF)",
+        "upstream_section": "§4.7 Correlation and equity regression",
+        "topic": "Coverage status and log distance ~ disability + senior + poverty (NTA-clustered SE)",
         "ff_engine": "factor_factory.engines.panel_reg.pyfixest_adapter",
         "portfolio_topic": "Vertical equity quantified",
     },
@@ -129,7 +136,7 @@ ROWS = [
         "upstream_section": "§5 Discussion",
         "topic": "Limitations, policy implications, future research",
         "ff_engine": "-",
-        "portfolio_topic": "Honest limitations",
+        "portfolio_topic": "Limitations",
     },
     {
         "upstream_section": "Appendix D — engine audit",
@@ -139,13 +146,22 @@ ROWS = [
     },
 ]
 
+STATUS = {
+    "§3.5 DiD specification": "used upstream (Appendix D audit; ATT ≈ 0 because the panel outcome cannot vary after treatment)",
+    "§3.5 DiD — staggered adoption robustness": "partly: Sun-Abraham used upstream (Appendix D); Callaway-Sant'Anna and BJS proposed",
+    "§4.8 Moran's I": "used upstream (Appendix D audit, k-NN k = 5); the primary §4.8 fit is hand-rolled",
+    "Appendix D — engine audit": "used upstream",
+}
+for r in ROWS:
+    r["status"] = "-" if r["ff_engine"] == "-" else STATUS.get(r["upstream_section"], "proposed (not run upstream)")
+
 jc.save(
     {"n_rows": len(ROWS), "rows": ROWS},
     "artifacts/cross_walk.json",
     caption=(
         f"Cross-walk: {len(ROWS)} rows mapping subway-access CASESTUDY "
-        "sections to factor-factory engine families and portfolio "
-        "topics."
+        "sections to factor-factory engine families (used or proposed) "
+        "and methods topics."
     ),
     tags=["tearsheet"],
 )
@@ -160,19 +176,20 @@ import pandas as pd
 # this one; keeping one list is what "deps=cross_walk_rows" implies.)
 rows = ROWS
 df = pd.DataFrame(rows, columns=[
-    "upstream_section", "topic", "ff_engine", "portfolio_topic",
+    "upstream_section", "topic", "ff_engine", "status", "portfolio_topic",
 ])
 jc.table(
     df,
     name="cross_walk_table",
     caption=(
-        "Cross-walk from subway-access v0.5.1 CASESTUDY sections to "
-        "factor-factory engine families and portfolio topics."
+        "Cross-walk from subway-access v0.6.0 CASESTUDY sections to "
+        "factor-factory engine families and methods topics."
     ),
     notes=(
         "Dash (-) in ff_engine marks descriptive sections not backed "
-        "by a dedicated estimator. The Appendix D row summarizes the "
-        "upstream engine-audit cross-check pattern."
+        "by a dedicated estimator. status says whether the upstream study "
+        "ran the engine (its Appendix D audit) or the row is a proposed "
+        "mapping only."
     ),
 )
 
@@ -183,12 +200,10 @@ jc.table(
 #   numbers, equations, and prose, open
 #   `examples/accessibility-change-over-time/CASESTUDY.md` in the
 #   `random-walks/subway-access` repo.
-# - **`ff_engine`** indicates the `factor-factory` 1.0 engine family
-#   that owns the canonical implementation within our ecosystem. When
-#   the upstream analysis uses a hand-rolled function, this column
-#   names the engine that would replace it in an engine-audit
-#   Appendix.
-# - **`portfolio_topic`** is the lens through which other published
-#   case studies (rat-containerization, resolution-equity) reference
-#   this one. It lets a reader browsing the portfolio jump between
-#   case studies that share a methodological concern.
+# - **`ff_engine`** names the `factor-factory` engine family that could
+#   implement the section's computation. The upstream analysis is
+#   hand-rolled, so this is a mapping, not a record of what ran.
+# - **`status`** says which rows were actually run upstream (the
+#   Appendix D engine audit) and which are proposals.
+# - **`portfolio_topic`** is the methods topic the section illustrates,
+#   shared with the other published case studies.
