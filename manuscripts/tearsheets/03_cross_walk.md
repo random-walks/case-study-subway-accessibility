@@ -1,20 +1,23 @@
-# 03 — Cross-walk: upstream sections <-> factor-factory engines <-> portfolio topics
+# 03 — Cross-walk: upstream sections <-> factor-factory engines <-> methods topics
 
-> **Tearsheet** for [`notebooks/03_cross_walk.py`](../../notebooks/03_cross_walk.py) · [HTML report](../../site/03_cross_walk.html) · last run `2026-07-17T14:25:28+00:00`
+> **Tearsheet** for [`notebooks/03_cross_walk.py`](../../notebooks/03_cross_walk.py) · [HTML report](../../site/03_cross_walk.html) · last run `2026-12-06T05:16:03+00:00`
 
-The distinctive contribution of this case study. For each numbered
+For each numbered
 section of the upstream `subway-access` v0.5.1 CASESTUDY, we record:
 
-1. Which `factor-factory` engine family implements (or could
-   implement) the same computation in the canonical framework.
-2. Which portfolio topic the section illustrates — the lens
-   through which other case studies reference this one.
+1. Which `factor-factory` engine family could implement the same
+   computation, and whether the upstream study actually ran it. Most
+   rows are a proposed mapping: the upstream analysis is hand-rolled,
+   and only its Appendix D engine audit calls factor-factory (TWFE and
+   Sun-Abraham DiD, augmented SCM, RDD, Moran's I).
+2. Which methods topic the section illustrates, so readers of the
+   other case studies can find related material.
 
 The table lives in `artifacts/cross_walk.json` as structured data
 and is re-emitted as a Markdown table via `jc.table` so it renders
 in the jellycell catalogue and in tearsheet exports.
 
-**Cross-walk: 18 rows mapping subway-access CASESTUDY sections to factor-factory engine families and portfolio topics.**
+**Cross-walk: 18 rows mapping subway-access CASESTUDY sections to factor-factory engine families (used or proposed) and methods topics.**
 
 | field | value |
 | --- | --- |
@@ -30,15 +33,13 @@ _tags: tearsheet_
   numbers, equations, and prose, open
   `examples/accessibility-change-over-time/CASESTUDY.md` in the
   `random-walks/subway-access` repo.
-- **`ff_engine`** indicates the `factor-factory` 1.0 engine family
-  that owns the canonical implementation within our ecosystem. When
-  the upstream analysis uses a hand-rolled function, this column
-  names the engine that would replace it in an engine-audit
-  Appendix.
-- **`portfolio_topic`** is the lens through which other published
-  case studies (rat-containerization, resolution-equity) reference
-  this one. It lets a reader browsing the portfolio jump between
-  case studies that share a methodological concern.
+- **`ff_engine`** names the `factor-factory` engine family that could
+  implement the section's computation. The upstream analysis is
+  hand-rolled, so this is a mapping, not a record of what ran.
+- **`status`** says which rows were actually run upstream (the
+  Appendix D engine audit) and which are proposals.
+- **`portfolio_topic`** is the methods topic the section illustrates,
+  shared with the other published case studies.
 
 ---
 

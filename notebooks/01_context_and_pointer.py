@@ -6,20 +6,21 @@
 # %% [markdown]
 # # 01 — Context and pointer
 #
-# This case study is a **thin portfolio wrapper** around the canonical
+# This case study is a thin companion to the canonical
 # [`subway-access` v0.5.1 CASESTUDY](https://github.com/random-walks/subway-access/blob/main/examples/accessibility-change-over-time/CASESTUDY.md).
 # The upstream library owns the live pipeline — fetching MTA Socrata
-# endpoints, joining ACS 5-year estimates, computing 800 m catchments,
+# endpoints, joining ACS 5-year estimates, computing 800 m straight-line
+# catchments,
 # fitting the OLS and Moran's *I* models, and emitting the 15 figures
 # and the engine-audit appendix.
 #
-# What this repo adds is a **portfolio-specific lens**:
+# What this repo adds:
 #
 # 1. A browsable gallery of the 15 committed figures (notebook 02).
 # 2. A cross-walk table mapping each CASESTUDY section to a
-#    `factor-factory` engine family and the broader portfolio topic it
-#    illustrates (notebook 03).
-# 3. A short 1,000-word framing manuscript pointing at the upstream
+#    `factor-factory` engine family (marking which were actually run
+#    upstream) and the methods topic it illustrates (notebook 03).
+# 3. A short manuscript pointing at the upstream
 #    source of truth (`manuscripts/MANUSCRIPT.md`).
 #
 # **We do not re-run the upstream pipeline here.** The 15 figures are
@@ -70,7 +71,7 @@ jc.save(
     ),
     notes=(
         "Numbers are not recomputed here; they index the upstream "
-        "analysis for portfolio browsing. See manuscripts/UPSTREAM_REFERENCE.md "
+        "analysis for browsing. See manuscripts/UPSTREAM_REFERENCE.md "
         "to regenerate against a later MTA/ACS vintage."
     ),
     tags=["tearsheet"],
@@ -91,4 +92,4 @@ jc.save(
 #   MTA Key Station Program — see §3.5 of the upstream CASESTUDY.
 #
 # The cross-walk (notebook 03) gives the structured map from upstream
-# sections to portfolio-relevant engine families.
+# sections to factor-factory engine families.

@@ -25,7 +25,7 @@ Image("artifacts/figures/figure-1-coverage-by-borough.png")
 from IPython.display import Image
 Image("artifacts/figures/figure-2-gap-population.png")
 # Figure 2: Gap population by borough — residents in tracts without an
-# ADA station within 800 m. Queens carries the largest absolute gap
+# ADA station within 800 m (straight-line). Queens carries the largest absolute gap
 # (1,752,073). See §4.2.
 
 # %% tags=["jc.figure", "name=fig3_reliability_nominal_vs_effective", "tearsheet"]
@@ -74,8 +74,9 @@ Image("artifacts/figures/figure-8-need-score-distribution.png")
 # %% tags=["jc.figure", "name=fig9_distance_decay", "tearsheet"]
 from IPython.display import Image
 Image("artifacts/figures/figure-9-distance-decay.png")
-# Figure 9: Distance-decay curve validating the 800 m catchment.
-# Coverage is near-total within 800 m and drops sharply beyond it.
+# Figure 9: Coverage by distance to the nearest accessible station.
+# Coverage is total within 800 m and zero beyond it by construction:
+# this illustrates the catchment definition, it does not validate it.
 # See §4.6.
 
 # %% tags=["jc.figure", "name=fig10_gap_vs_distance_scatter", "tearsheet"]
@@ -126,5 +127,5 @@ Image("artifacts/figures/figure-15-gap-vs-disability-map.png")
 # All 15 figures from the April 2026 upstream vintage are inlined in
 # this notebook (rendered in the HTML report), committed as regular git
 # binaries so a checkout renders the gallery with no extra tooling. See
-# notebook 03 for the engine
-# cross-walk that ties each figure to a `factor-factory` engine family.
+# notebook 03 for the cross-walk from upstream sections to
+# `factor-factory` engine families.

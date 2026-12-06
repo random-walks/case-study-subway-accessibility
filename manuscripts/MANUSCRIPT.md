@@ -1,226 +1,117 @@
 <!-- Author: Blaise Albis-Burdige | https://blaiseab.com -->
 
-# NYC Subway Accessibility, Mapped: Gallery and Engine Cross-Walk for the subway-access Study
+# NYC Subway Accessibility: Figures from the subway-access Study
 
 **By [Blaise Albis-Burdige](https://blaiseab.com)** | Author, [subway-access](https://github.com/random-walks/subway-access)
 
-*July 2026*
+*December 2026*
 
 ---
 
 ## Abstract
 
-This case study is a portfolio wrapper, not a re-implementation. The canonical
-NYC subway ADA-accessibility analysis lives upstream in the
-[`subway-access`](https://github.com/random-walks/subway-access) v0.5.1
-library, whose `examples/accessibility-change-over-time/CASESTUDY.md` fits
-the analysis into a single document with its own factor-factory engine-audit
-appendix. Here we do three things. First, we mirror the 15 published figures
-so they are browsable inside the portfolio catalogue without requiring the
-reader to clone the upstream repository. Second, we publish an 18-row
-cross-walk that maps each methods-and-results section of the upstream
-CASESTUDY (§3–§5, plus the engine-audit appendix) to the `factor-factory`
-engine family that owns the canonical implementation and to the portfolio
-topic other published case studies use to reference this one.
-Third, we record the headline numbers — 493 stations, 157 ADA-accessible
-(31.8%), 4,717,140 New Yorkers in gap tracts (55.4%), OLS $R^2 = .202$ with
-senior rate as the strongest predictor, Moran's $I = .23$ ($z = 40.87$,
-$p < .001$) — as structured JSON so downstream consumers (the portfolio
-index, the OSS catalogue) can surface them without parsing prose.
+Only 157 of New York City's 493 subway stations (31.8%) were ADA-accessible at the April 2026 MTA data pull. The analysis summarized here, which lives in the [`subway-access`](https://github.com/random-walks/subway-access) v0.5.1 library (`examples/accessibility-change-over-time/CASESTUDY.md`), draws an 800 m straight-line radius around each accessible station and overlays 2019-2023 ACS tract data. On that definition, 4,717,140 New Yorkers (55.4%) live in tracts with no accessible station within 800 m. Queens has the largest uncovered population and Staten Island the lowest coverage. Forty-nine accessible stations had elevator uptime below 95% over May 2025 to April 2026, and weighting coverage by uptime lowers Manhattan's tract coverage from 77% to 71%. This page reproduces the upstream figures with captions, lists the headline numbers as JSON, and maps each upstream section to the `factor-factory` engine that could implement it, marking which of those engines the upstream study actually ran. Several upstream results need caution, and §4 sets them out.
 
-*Keywords:* portfolio framing, cross-walk, factor-factory, subway-access,
-engine audit, ADA accessibility, NYC subway
+*Keywords:* ADA accessibility, NYC subway, spatial equity, elevator reliability, subway-access, factor-factory, engine cross-walk
 
-## 1. Why this is the thinnest of the published case studies
+## 1. About this page
 
-The published case studies in this portfolio split into primary research
-and companions. Rat-containerization and resolution-equity are primary
-research — they fetch data, run the panel and spatial engines, and commit
-the resulting tearsheets. Subway-accessibility is different: the
-underlying research is already published in the upstream `subway-access`
-library (Albis-Burdige, 2026), which has its own CASESTUDY
-(`examples/accessibility-change-over-time/CASESTUDY.md`), its own
-reports, and a dedicated engine-audit appendix (subway-access v0.5.1
-Appendix D). Duplicating it here would create two sources of truth and
-two regeneration paths that would inevitably drift.
-
-The thin-wrapper decision keeps the portfolio coherent. The upstream
-library is the executable analysis; this case study is the portfolio
-lens on it. If the Metropolitan Transportation Authority (MTA) publishes
-a later station vintage, we update the upstream package and this case
-study becomes a bump commit — replace the 15 PNGs, re-pin the
-headline-numbers JSON, and re-render the catalogue.
+The analysis behind this page is published in the upstream `subway-access` library (Albis-Burdige, 2026), which has its own case study, reports and engine-audit appendix (Appendix D). Rather than duplicate it, this repository mirrors its 15 figures, records its headline numbers in `artifacts/headline_numbers.json`, and adds a cross-walk from its sections to `factor-factory` engine families. When the upstream package publishes a new data vintage or revised methods, this repository is updated by bumping the pin and replacing the figures and numbers.
 
 ## 2. What the upstream analysis found
 
-At the April 2026 data pull, only 157 of 493 active NYC subway stations
-(31.8%) were ADA-accessible (MTA, 2026). Using an 800 m Euclidean
-catchment from each accessible station and overlaying the 2023 five-year
-ACS (U.S. Census Bureau, 2024), 1,416 of 2,317 census tracts (61.1%)
-fell in the accessibility gap. The resident population of those gap
-tracts totals 4,717,140 — 55.4% of the city's 8,507,596 residents.
-Queens carries the largest absolute gap (1,752,073 residents, 22% tract
-coverage). Staten Island has the lowest coverage rate (9%). Manhattan,
-at 77% tract coverage, is the exception that makes the rest of the
-system look worse by comparison.
+At the April 2026 data pull, 157 of 493 active NYC subway stations (31.8%) were ADA-accessible (MTA, 2026). Using an 800 m straight-line (Euclidean) catchment around each accessible station and the 2019-2023 five-year ACS (U.S. Census Bureau, 2024), 1,416 of 2,317 census tracts (61.1%) fall outside every catchment. Those tracts hold 4,717,140 residents, 55.4% of the city's 8,507,596. Queens has the largest uncovered population (1,752,073 residents, 22% tract coverage), Staten Island the lowest coverage rate (9%), and Manhattan the highest (77%). A straight-line radius overstates what a person can actually reach on foot, so these coverage figures are upper bounds on walking access.
 
-The reliability analysis is what separates this study from prior
-accessibility research. Of the 157 ADA-designated stations, 49 operated
-below 95% elevator uptime over the May 2025–April 2026 observation
-window; the most extreme case (59 St-Columbus Circle) logged 0.0% uptime
-for the full year. When nominal coverage is uptime-weighted, Manhattan
-drops from 77% to 71% — a six-percentage-point reduction in the
-best-performing borough. The implication is that capital investment in
-new ADA stations without commensurate elevator-maintenance funding
-produces nominal compliance that does not translate to functional access.
+Of the 157 accessible stations, 49 had elevator uptime below 95% over the May 2025 to April 2026 window. Weighting coverage by uptime lowers Manhattan's tract coverage from 77% to 71%. The upstream data also report 0.0% uptime for the whole year at 59 St-Columbus Circle; a full year at zero for a multi-elevator station is more likely a data or join problem than a real outage, and it is being checked upstream. Until it is, treat the station-level uptime figures, and the 71% that depends on them, as provisional. The upstream study suggests that new accessible stations without matching elevator maintenance give less access than their count implies; that is a reasonable reading of these numbers, though the analysis does not estimate the effect of maintenance funding.
 
-The equity regression (gap score ~ disability rate + senior rate +
-poverty rate, OLS with HC1 standard errors) identifies senior rate as the
-strongest predictor ($b = 0.263$, $t(2313) = 15.93$, $p < .001$),
-followed by poverty rate ($b = 0.164$, $t = 4.99$, $p < .001$).
-Disability rate is not a significant predictor in the multivariate model
-($t = 0.21$, $p = .84$) because of its $r = .70$ correlation with
-poverty. Model $R^2 = .202$, $F(3, 2313) = 108.83$, $p < .001$.
+The upstream equity regression (gap score on disability, senior and poverty rates, OLS with HC1 standard errors) reports senior rate as the strongest predictor ($b = 0.263$, $t(2313) = 15.93$, $p < .001$), followed by poverty ($b = 0.164$, $t = 4.99$, $p < .001$), with disability not significant ($t = 0.21$, $p = .84$; disability and poverty correlate at $r = .70$). Model $R^2 = .202$. Two caveats limit what this shows. The gap score is defined as the equal-weight mean of those same three rates for uncovered tracts and zero for covered ones, so the regression partly recovers its own definition; it is not evidence about who lacks access. And the HC1 standard errors ignore the strong spatial autocorrelation reported below, so they are too small. A regression of coverage (or distance to the nearest accessible station) on demographics with spatially robust errors would answer the equity question directly; that change belongs upstream.
 
-Global Moran's $I$ statistics confirm significant positive spatial
-autocorrelation: gap score $I = .23$ ($z = 40.87$), need score $I = .20$
-($z = 33.91$), disability rate $I = .28$ ($z = 48.92$), all $p < .001$.
-Accessibility gaps do not distribute randomly; they cluster in
-identifiable corridors — southeastern Queens, central Brooklyn, the
-northern Bronx — amenable to geographically targeted investment.
+Global Moran's $I$ is positive for the gap score ($I = .23$, $z = 40.87$), the need score ($I = .20$) and the disability rate ($I = .28$), all $p < .001$. For the gap score this is largely by construction: coverage comes from catchment discs, so neighbouring tracts share coverage status. The maps (Figures 4 and 5) are the more useful evidence of where uncovered tracts are: southeastern Queens, central Brooklyn and the northern Bronx.
 
-## 3. What this wrapper adds
-
-**The figure gallery.** The 15 committed PNGs in `artifacts/figures/` are
-inlined in notebook 02 as static images, so the gallery renders portably
-in any notebook viewer without re-running the upstream pipeline. The
-figures are tracked as regular git binaries, and this repository carries
-their full commit history. Each figure carries a one-sentence caption
-linking back to the upstream section so a reader can jump from a map to
-the paragraph that defines what it shows.
+## 3. Figures and cross-walk
 
 ### 3.1 Gallery
 
-![Figure 1 — Tract-level ADA coverage rate by borough (800 m walk catchment, April 2026 MTA vintage). Staten Island's 9% coverage vs. Manhattan's 77% coverage is the bracket the rest of the analysis unpacks.](../artifacts/figures/figure-1-coverage-by-borough.png)
+The 15 figures in `artifacts/figures/` come from the upstream run and are inlined in notebook 02.
 
-![Figure 2 — Resident population inside vs. outside the 800 m accessibility catchment, by borough. 4.72 M New Yorkers (55.4%) live in gap tracts; Queens carries the largest absolute gap (1.75 M residents).](../artifacts/figures/figure-2-gap-population.png)
+![Figure 1 — Tract-level ADA coverage rate by borough (800 m straight-line catchment, April 2026 MTA data): Staten Island 9%, Manhattan 77%.](../artifacts/figures/figure-1-coverage-by-borough.png)
 
-![Figure 3 — Nominal ADA coverage vs. uptime-weighted "effective" coverage, by borough. Uptime-weighting pulls Manhattan from 77% down to 71% and documents the gap between capital compliance and functional access.](../artifacts/figures/figure-3-reliability-nominal-vs-effective.png)
+![Figure 2 — Resident population inside vs. outside the 800 m catchment, by borough. 4.72 M New Yorkers (55.4%) live in uncovered tracts; Queens has the largest uncovered population (1.75 M).](../artifacts/figures/figure-2-gap-population.png)
 
-![Figure 4 — Choropleth of the composite gap score at the census-tract level. Gap score is the equal-weight composite of disability, senior, and poverty rates for uncovered tracts (zero for covered tracts); southeastern Queens, central Brooklyn, and the northern Bronx dominate.](../artifacts/figures/figure-4-choropleth-gap-score.png)
+![Figure 3 — Nominal ADA coverage vs. uptime-weighted coverage, by borough. Uptime weighting lowers Manhattan from 77% to 71%. Station uptime data are provisional (§2).](../artifacts/figures/figure-3-reliability-nominal-vs-effective.png)
 
-![Figure 5 — Choropleth of binary coverage status (in-catchment vs. gap tract) at the census-tract level. Complements Figure 4 by isolating the binary coverage geometry from the need-weighted gap score.](../artifacts/figures/figure-5-choropleth-coverage-status.png)
+![Figure 4 — Tract-level gap score: the equal-weight mean of disability, senior and poverty rates for uncovered tracts, zero for covered tracts. High values concentrate in southeastern Queens, central Brooklyn and the northern Bronx.](../artifacts/figures/figure-4-choropleth-gap-score.png)
 
-![Figure 6 — Tract coverage rate progression across the 2017–2023 seven-period panel, rising from 17.4% to 35.9% of tracts. See §4 for the hash-based fallback used to date the 56 stations lacking sourced upgrade years.](../artifacts/figures/figure-6-coverage-progression.png)
+![Figure 5 — Tract coverage status (inside vs. outside the 800 m catchment).](../artifacts/figures/figure-5-choropleth-coverage-status.png)
 
-![Figure 7 — Balance check on the treated vs. control tract pool used in the DiD supplement, showing the pre-period demographics that justify the upstream identification strategy.](../artifacts/figures/figure-7-treatment-vs-control-balance.png)
+![Figure 6 — Share of tracts covered across the 2017-2023 panel, rising from 17.4% to 35.9%. Upgrade years are sourced for 101 of 157 stations; the other 56 are assigned by a deterministic hash pending MTA records, so part of this progression is synthetic.](../artifacts/figures/figure-6-coverage-progression.png)
 
-![Figure 8 — Distribution of the composite need score (disability rate + senior rate + poverty rate, equal weights) across all 2,317 tracts. Right-tailed: the tracts with the highest need are a small, identifiable set.](../artifacts/figures/figure-8-need-score-distribution.png)
+![Figure 7 — Pre-period demographics of treated vs. control tracts in the upstream panel. The upstream DiD itself returns an effect of zero by construction, because its outcome cannot vary once a tract is covered (§4).](../artifacts/figures/figure-7-treatment-vs-control-balance.png)
 
-![Figure 9 — Coverage rate and tract count by distance-to-nearest-accessible-station bin. Coverage is total within 800 m and zero beyond it — the binary catchment rule the upstream CASESTUDY defends; the secondary-axis line shows tract counts per bin.](../artifacts/figures/figure-9-distance-decay.png)
+![Figure 8 — Distribution of the need score (equal-weight mean of disability, senior and poverty rates) across 2,317 tracts. Right-skewed.](../artifacts/figures/figure-8-need-score-distribution.png)
 
-![Figure 10 — Gap score vs. nearest-station distance, gap tracts only (beyond the 800 m catchment), sized by population. Moderate positive association (Pearson *r* = .42, *p* < .001); high-population tracts appear at every distance range.](../artifacts/figures/figure-10-gap-vs-distance-scatter.png)
+![Figure 9 — Coverage rate and tract count by distance to the nearest accessible station. Coverage is total within 800 m and zero beyond it by definition; the figure illustrates the catchment rule rather than testing it.](../artifacts/figures/figure-9-distance-decay.png)
 
-![Figure 11 — Pearson correlation heatmap across the three demographic predictors (disability rate, senior rate, poverty rate), the composite need and gap scores, and distance to nearest accessible station. Disability × poverty *r* = .70 explains why the multivariate OLS drops disability below significance.](../artifacts/figures/figure-11-correlation-heatmap.png)
+![Figure 10 — Gap score vs. distance to the nearest accessible station, uncovered tracts only, sized by population (Pearson *r* = .42, *p* < .001).](../artifacts/figures/figure-10-gap-vs-distance-scatter.png)
 
-![Figure 12 — Gap score vs. poverty rate at the tract level, with OLS fit overlay. *b* = 0.164, *t* = 4.99, *p* < .001 in the multivariate model.](../artifacts/figures/figure-12-gap-vs-poverty-scatter.png)
+![Figure 11 — Correlations among disability, senior and poverty rates, the need and gap scores, and distance to the nearest accessible station. Disability and poverty correlate at *r* = .70.](../artifacts/figures/figure-11-correlation-heatmap.png)
 
-![Figure 13 — Gap score vs. disability rate at the tract level. Disability is the weakest multivariate predictor (*t* = 0.21, *p* = .84) because of its *r* = .70 correlation with poverty.](../artifacts/figures/figure-13-gap-vs-disability-scatter.png)
+![Figure 12 — Gap score vs. poverty rate by tract, with OLS fit. The gap score contains the poverty rate by definition (§2).](../artifacts/figures/figure-12-gap-vs-poverty-scatter.png)
 
-![Figure 14 — Side-by-side choropleths of gap score and poverty rate. The high-gap × high-poverty corridors are the actionable targets the equity regression nominates.](../artifacts/figures/figure-14-gap-vs-poverty-map.png)
+![Figure 13 — Gap score vs. disability rate by tract. The gap score contains the disability rate by definition (§2).](../artifacts/figures/figure-13-gap-vs-disability-scatter.png)
 
-![Figure 15 — Side-by-side choropleths of gap score and disability rate. Useful for siting decisions that weight disability independently of poverty despite the correlation.](../artifacts/figures/figure-15-gap-vs-disability-map.png)
+![Figure 14 — Gap score and poverty rate maps, side by side.](../artifacts/figures/figure-14-gap-vs-poverty-map.png)
 
-**The cross-walk.** Notebook 03 emits an 18-row table mapping each
-upstream section to its `factor-factory` engine family (Random Walks,
-2026) and the portfolio topic it illustrates. Table 1 reproduces it in
-full; the structured version is published as `artifacts/cross_walk.json`.
-The table is the distinctive contribution of this wrapper: it tells a
-reader browsing the rat-containerization case study which other case
-study to read next if they care about (say) spatial autocorrelation
-(`factor_factory.engines.spatial.morans_i`, upstream CASESTUDY §4.8) or
-vertical equity (`factor_factory.engines.panel_reg.pyfixest_adapter`,
-upstream CASESTUDY §4.7). Sections without a dedicated estimator
-(data sources, descriptive coverage, model diagnostics, discussion) are
-marked with a dash in the engine column; the portfolio topic is still
-populated because the methodological choice — how to write an honest
-limitations section, how to communicate headline numbers — is itself a
-portfolio-level concern.
+![Figure 15 — Gap score and disability rate maps, side by side.](../artifacts/figures/figure-15-gap-vs-disability-map.png)
 
-**Table 1. Cross-Walk From Upstream CASESTUDY Sections to factor-factory Engine Families and Portfolio Topics**
+### 3.2 Engine cross-walk
 
-| Upstream section | factor-factory engine family | Portfolio topic |
-| :--- | :--- | :--- |
-| §3.1 Data sources | — | Data provenance sidecars |
-| §3.2 Accessibility model | `nyc_geo_toolkit.catchment` (spatial extra) | Walking-distance proxies and the network-distance upgrade path |
-| §3.3 Need and gap scores | `factor_factory.engines.inequality` (composite indices) | Composite need indices and sensitivity to weighting |
-| §3.4 Reliability-weighted coverage | `factor_factory.tidy.Panel` (reliability-weighted outcomes) | De jure vs. de facto service delivery |
-| §3.5 DiD specification | `factor_factory.engines.did.twfe` | Staggered rollout treatment effects |
-| §3.5 DiD — staggered adoption robustness | `factor_factory.engines.did.{callaway_santanna,sun_abraham,borusyak_jaravel_spiess}` | Cross-estimator agreement as identification check (Sun-Abraham is upstream's Appendix D robustness check; Callaway-Sant'Anna and Borusyak-Jaravel-Spiess are this wrapper's proposed engine mapping, not upstream content) |
-| §3.5 SAR panel | `factor_factory.engines.spatial.spatial_lag` | Spatial spillovers and SUTVA violations |
-| §3.6 Spatial analysis (weights matrix) | `factor_factory.engines.spatial._base` (weights) | Spatial weights construction and sensitivity |
-| §4.1 System-wide coverage | — | Headline-number communication |
-| §4.2 Borough disparities | `factor_factory.engines.inequality.theil` (between-borough decomposition) | Between-group vs. within-group inequality |
-| §4.3 Reliability analysis | `factor_factory.engines.changepoint.ruptures_adapter` (uptime regime shifts) | Operational reliability as outcome |
-| §4.4 Temporal progression | `factor_factory.engines.stl.sktime_stl` | Rollout curves and pre-trend inspection |
-| §4.5 Treatment-control balance | `factor_factory.engines.did._base` (balance diagnostics) | Identifying assumptions — parallel trends, no anticipation |
-| §4.6 Model diagnostics | — | Aggressive diagnostics |
-| §4.7 OLS equity regression | `factor_factory.engines.panel_reg.pyfixest_adapter` | Vertical equity quantified |
-| §4.8 Moran's I | `factor_factory.engines.spatial.morans_i` | Spatial autocorrelation as clustering evidence |
-| §5 Discussion | — | Honest limitations |
-| Appendix D — engine audit | `factor_factory.engines.{did,scm,rdd,spatial}` | Engine-audit-as-appendix pattern (directional agreement as check) |
+Notebook 03 maps each upstream section to a `factor-factory` engine family (Random Walks, 2026) and a methods topic shared with the other published case studies. The upstream analysis is mostly hand-rolled; only its Appendix D engine audit calls `factor-factory` (TWFE and Sun-Abraham DiD, augmented synthetic control, RDD and Moran's $I$). The status column says which rows were run upstream and which are proposals from this repository. The structured version is `artifacts/cross_walk.json`.
 
-*Note.* Section labels refer to the upstream CASESTUDY
-(`examples/accessibility-change-over-time/CASESTUDY.md` in
-`random-walks/subway-access`). A dash marks descriptive sections not
-backed by a dedicated estimator. The structured version of this table is
-published as `artifacts/cross_walk.json`.
+**Table 1. Cross-walk from upstream CASESTUDY sections to factor-factory engine families**
 
-**The headline-numbers JSON.** Seventeen quantitative fields — the
-results the portfolio most often cites from the upstream CASESTUDY, from
-station and tract counts to the OLS and Moran's $I$ statistics — are
-emitted as structured JSON in `artifacts/headline_numbers.json`. This
-lets the OSS catalogue and the portfolio index pull numbers without
-regex-parsing the manuscript — which matters when the April 2026 vintage
-gets bumped to a later MTA snapshot.
+| Upstream section | factor-factory engine family | Status | Methods topic |
+| :--- | :--- | :--- | :--- |
+| §3.1 Data sources | — | — | Data provenance sidecars |
+| §3.2 Accessibility model | `nyc_geo_toolkit.catchment` (spatial extra) | proposed | Straight-line distance proxies and the network-distance upgrade path |
+| §3.3 Need and gap scores | `factor_factory.engines.inequality` (composite indices) | proposed | Composite need indices and sensitivity to weighting |
+| §3.4 Reliability-weighted coverage | `factor_factory.tidy.Panel` (reliability-weighted outcomes) | proposed | De jure vs. de facto service delivery |
+| §3.5 DiD specification | `factor_factory.engines.did.twfe` | used upstream (Appendix D; ATT ≈ 0 by construction) | Staggered rollout treatment effects |
+| §3.5 DiD — staggered adoption robustness | `factor_factory.engines.did.{callaway_santanna,sun_abraham,borusyak_jaravel_spiess}` | Sun-Abraham used upstream; CS and BJS proposed | Cross-estimator agreement |
+| §3.5 SAR panel | `factor_factory.engines.spatial.spatial_lag` | proposed | Spatial spillovers and SUTVA violations |
+| §3.6 Spatial analysis (weights matrix) | `factor_factory.engines.spatial._base` (weights) | proposed | Spatial weights construction and sensitivity |
+| §4.1 System-wide coverage | — | — | Headline-number communication |
+| §4.2 Borough disparities | `factor_factory.engines.inequality.theil` (between-borough decomposition) | proposed | Between-group vs. within-group inequality |
+| §4.3 Reliability analysis | `factor_factory.engines.changepoint.ruptures_adapter` (uptime regime shifts) | proposed | Operational reliability as outcome |
+| §4.4 Temporal progression | `factor_factory.engines.stl.sktime_stl` | proposed | Rollout curves and pre-trend inspection |
+| §4.5 Treatment-control balance | `factor_factory.engines.did._base` (balance diagnostics) | proposed | Identifying assumptions |
+| §4.6 Model diagnostics | — | — | Diagnostics |
+| §4.7 OLS equity regression | `factor_factory.engines.panel_reg.pyfixest_adapter` | proposed | Vertical equity |
+| §4.8 Moran's I | `factor_factory.engines.spatial.morans_i` | used upstream (Appendix D, $k$-NN $k = 5$) | Spatial autocorrelation |
+| §5 Discussion | — | — | Limitations |
+| Appendix D — engine audit | `factor_factory.engines.{did,scm,rdd,spatial}` | used upstream | Engine audit as an appendix |
 
-## 4. Limitations of the wrapper framing
+*Note.* Section labels refer to the upstream CASESTUDY (`examples/accessibility-change-over-time/CASESTUDY.md` in `random-walks/subway-access`). A dash marks descriptive sections with no dedicated estimator. "Proposed" rows have not been run.
 
-A thin wrapper inherits every limitation of the upstream analysis. The
-Euclidean 800 m catchment overstates true walking coverage because it
-ignores network topology. The ACS vintage is three years stale as of
-April 2026. The DiD timeline has sourced upgrade years for only 101 of
-157 stations; the remaining 56 use a deterministic hash-based fallback
-pending a FOIL request to the MTA Key Station Program. The centroid-based
-coverage is a spatial simplification. Equal weighting of the need-score
-components is arbitrary. All of these are documented in §5.3 of the
-upstream CASESTUDY and should be read there rather than paraphrased here.
+## 4. Limitations
 
-This wrapper adds one new limitation: the cross-walk is a curation, not
-an engine audit. A real audit would re-estimate every primary result
-using the named `factor-factory` engine and report the numerical
-discrepancy. Appendix D of the upstream CASESTUDY does that for five
-fits — TWFE and Sun-Abraham DiD, augmented SCM, RDD, and Moran's *I* —
-but not for the headline OLS equity regression. Extending the audit
-across every row of the cross-walk is future work; it belongs upstream
-in the `subway-access` engine-audit appendix rather than here.
+Everything here inherits the upstream study's limitations, which its §5.3 documents:
 
-## 5. What happens next
+- The 800 m radius is straight-line distance, which ignores the street network and overstates walking access.
+- The ACS vintage (2019-2023) predates the station data by about three years.
+- Upgrade years are sourced for 101 of 157 accessible stations; the other 56 use a deterministic hash-based fallback pending a records request to the MTA Key Station Program.
+- The need score weights its three components equally, which is arbitrary.
+- The upstream difference-in-differences panel has no outcome that can respond to treatment: the gap score drops to zero by definition once a tract is covered, and the Appendix D engine audit returns ATT ≈ 0 for TWFE, Sun-Abraham and synthetic control for that reason. Figures 6 and 7 describe the rollout; they do not estimate an effect.
+- The equity regression is partly circular and its standard errors ignore spatial autocorrelation (§2).
+- The station-level uptime data include at least one implausible value (§2).
 
-The upstream library is the evolution point. When `subway-access` v0.6
-ships — with refreshed MTA data, a completed FOIL-sourced upgrade
-timeline, or an expanded engine-audit appendix — this wrapper becomes a
-bump commit: raise the `subway-access` pin in this repository's
-`pyproject.toml`, replace the figures in `artifacts/figures/`, update
-the headline-numbers JSON, re-render the catalogue. The cross-walk stays
-largely stable because `factor-factory` engine names are API-stable
-across minor versions.
+Methodology changes for the last three items (a non-circular equity outcome with spatial standard errors, and a check of the uptime join) belong upstream in `subway-access`. When a revised release is published, this page will be updated from it.
 
-For readers who want to run the live pipeline rather than browse the
-snapshot, `manuscripts/UPSTREAM_REFERENCE.md` carries the clone +
-`uv sync` + `python main.py` recipe. The output lands in `reports/`
-under the upstream example directory; copy it back here to refresh the
-wrapper.
+The cross-walk adds a limitation of its own: it is a curation, not an audit. Re-estimating each primary result with the named engine and reporting the differences is future work, and it belongs in the upstream engine-audit appendix.
+
+## 5. Reproducing the figures
+
+`manuscripts/UPSTREAM_REFERENCE.md` gives the recipe: clone `subway-access`, `uv sync`, then `uv run python main.py` in the example directory. The output lands in `reports/` under that directory; copying the figures and numbers back here refreshes this repository.
 
 ## References
 

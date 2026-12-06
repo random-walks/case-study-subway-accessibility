@@ -33,7 +33,7 @@ To regenerate against fresh data (e.g., later MTA snapshots or the
 git clone https://github.com/random-walks/subway-access
 cd subway-access/examples/accessibility-change-over-time
 uv sync
-python main.py
+uv run python main.py
 ```
 
 `uv sync` pulls in factor-factory and jellycell automatically — the
@@ -44,7 +44,7 @@ this example project, so they can't be requested with `--extra` here.
 
 The output figures, tables, and the auto-generated report
 (`accessibility-change-report.md`) land in `reports/` under the
-upstream example directory. To refresh this wrapper:
+upstream example directory. To refresh this repo:
 
 1. Replace `artifacts/figures/figure-*.png` with the regenerated
    figures (keep the filenames — notebook 02 inlines by exact path).
